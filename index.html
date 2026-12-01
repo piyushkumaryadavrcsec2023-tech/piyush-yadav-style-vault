@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piyush Yadav — Style Vault · 86 Animated Explainer Styles</title>
+  <meta name="description" content="Piyush Yadav's Style Vault: 86 animated explainer styles, each telling the same 15-second story. Preview with or without voiceover and copy a ready-made prompt.">
+  <meta property="og:title" content="Piyush Yadav — Style Vault">
+  <meta property="og:description" content="86 animated explainer styles. One story, 86 looks. Preview and copy prompts.">
+  <meta property="og:image" content="assets/logo-full.png">
+  <meta name="theme-color" content="#06051a">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="glow-cursor" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Piyush Yadav — home">
+      <img src="assets/logo.png" alt="" width="46" height="26">
+      <span class="brand-name">Piyush Yadav</span>
+      <span class="brand-tag">Style Vault</span>
+    </a>
+    <a class="btn primary small" href="#library">Browse 86 styles</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span>Piyush Yadav · Style Vault</p>
+        <h1 class="h3d" id="h3d">
+          <span class="l1">86 ways to</span>
+          <span class="l2"><span class="grad-text">animate one idea.</span></span>
+        </h1>
+        <p class="lede">A hand-built library of animated explainer styles. Every style tells the same 15-second story — <em>“How does AI learn?”</em> — so you can compare looks side by side, preview them with or without voiceover, and copy a ready-made prompt.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#library">Explore the vault <span aria-hidden="true">→</span></a>
+          <button class="btn ghost" id="surprise" type="button">Surprise me ✦</button>
+        </div>
+        <ul class="stats">
+          <li><b>86</b><span>styles</span></li>
+          <li><b>14</b><span>categories</span></li>
+          <li><b>2</b><span>preview modes</span></li>
+        </ul>
+      </div>
+      <a class="scroll-hint" href="#featured" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="sec-head">
+        <p class="kicker">Featured</p>
+        <h2>Spin the carousel</h2>
+        <p class="sub">Drag to rotate · tap a panel to preview</p>
+      </div>
+      <div class="orbit-stage" id="orbitStage">
+        <div class="orbit" id="orbit"></div>
+        <div class="orbit-floor" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="library" id="library">
+      <div class="lib-head">
+        <div>
+          <p class="kicker">The library</p>
+          <h2>All styles</h2>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search styles…" autocomplete="off">
+        </label>
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter by category"></div>
+      <p class="result-count" id="count"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No styles match that search.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="Piyush Yadav logo" width="70" height="40">
+      <div>
+        <strong>Piyush Yadav</strong>
+        <span>Designed &amp; curated by Piyush Yadav · <a href="https://evolveup.in" target="_blank" rel="noopener">evolveup.in</a></span>
+      </div>
+    </div>
+    <p class="foot-note">© <span id="yr">2026</span> Piyush Yadav. All previews and prompts on this site are original works.</p>
+  </footer>
+
+  <!-- Preview modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button class="m-close" data-close aria-label="Close preview">✕</button>
+      <div class="m-media">
+        <div class="m-tabs" role="tablist" aria-label="Preview mode">
+          <button role="tab" class="m-tab" data-vo="1" aria-selected="true">🎙 With voiceover</button>
+          <button role="tab" class="m-tab" data-vo="0" aria-selected="false">🔇 No voiceover</button>
+          <span class="m-tab-ink" aria-hidden="true"></span>
+        </div>
+        <div class="m-screen" id="m-screen">
+          <canvas id="m-canvas" width="1280" height="720"></canvas>
+          <div class="m-caption" id="m-caption" aria-live="polite"></div>
+          <div class="m-note" id="m-note" hidden>Voice isn’t available in this browser — showing captions.</div>
+        </div>
+        <div class="m-controls">
+          <button class="icon-btn" id="m-play" aria-label="Pause">❚❚</button>
+          <div class="m-bar" id="m-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="15" tabindex="0"><div class="m-fill" id="m-fill"></div></div>
+          <span class="m-time" id="m-time">0:00 / 0:15</span>
+          <button class="icon-btn" id="m-restart" aria-label="Restart">↺</button>
+        </div>
+      </div>
+      <div class="m-info">
+        <div class="m-meta"><span class="num" id="m-num">#01</span><span class="cat" id="m-cat"></span></div>
+        <h3 id="m-title"></h3>
+        <p class="m-desc" id="m-desc"></p>
+        <div class="m-prompt-head">
+          <span>Prompt <small id="m-prompt-mode">· with voiceover</small></span>
+          <button class="btn primary small" id="m-copy" type="button">Copy prompt</button>
+        </div>
+        <pre class="m-prompt" id="m-prompt"></pre>
+        <div class="m-nav">
+          <button class="btn ghost small" id="m-prev" type="button">← Previous</button>
+          <button class="btn ghost small" id="m-next" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
